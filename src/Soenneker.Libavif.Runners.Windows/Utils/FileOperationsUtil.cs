@@ -65,7 +65,8 @@ public sealed class FileOperationsUtil : IFileOperationsUtil
         await _fileUtil.Write(Path.Combine(stageDirectory, "SOURCE.txt"),
             $"Official release artifacts from https://github.com/AOMediaCodec/libavif/releases/latest\nAsset: {AssetName}\n", log: false, cancellationToken);
 
-        _logger.LogInformation("Prepared Windows x64 libavif runtime at {StageDirectory}", stageDirectory);
+        if (_logger.IsEnabled(LogLevel.Information))
+            _logger.LogInformation("Prepared Windows x64 libavif runtime at {StageDirectory}", stageDirectory);
         return stageDirectory;
     }
 }
