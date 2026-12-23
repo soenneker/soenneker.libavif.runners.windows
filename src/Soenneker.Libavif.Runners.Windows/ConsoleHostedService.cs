@@ -7,6 +7,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Soenneker.Libavif.Runners.Windows.Utils.Abstract;
 using Soenneker.Managers.Runners.Abstract;
+using Soenneker.Runners.Hosting;
 
 namespace Soenneker.Libavif.Runners.Windows;
 
@@ -55,9 +56,5 @@ public sealed class ConsoleHostedService : IHostedService
         return Task.CompletedTask;
     }
 
-    public Task StopAsync(CancellationToken cancellationToken)
-    {
-        Environment.ExitCode = _exitCode.GetValueOrDefault(-1);
-        return Task.CompletedTask;
-    }
+    public Task StopAsync(CancellationToken cancellationToken) => RunnerHost.Stop(_exitCode);
 }
